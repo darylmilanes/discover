@@ -10,13 +10,13 @@
   <script defer src="modal.js"></script>
   <script defer src="data.js"></script>
   <script defer src="main.js"></script>
-</head>
+<meta name="theme-color" content="#004080"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="pwa.css"></head>
 <body>
   <header>
     
     <h1>Discover</h1>
-    <span class="collection-version">v2.2</span>
-<button type="button" class="collection-menu" aria-label="Open navigation" aria-controls="collectionDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>
+    <span class="collection-version">v2.3</span>
+<button type="button" class="collection-menu" aria-label="Open navigation" aria-controls="collectionDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" id="collectionRefresh" class="collection-refresh" aria-label="Refresh and check for updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button></header>
 
   <div id="guidanceModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="guidanceTitle" aria-describedby="guidanceText" hidden>
     <div class="modal-backdrop" data-dismiss="modal"></div>
@@ -39,7 +39,7 @@
   <footer>
     <p>A Library for Curiosity</p>
   </footer>
-<dialog id="collectionDrawer" class="collection-drawer" aria-labelledby="collectionTitle"><div class="collection-panel" tabindex="-1"><h2 id="collectionTitle">Spiritual collection</h2><nav class="collection-links" aria-label="Spiritual collection"><a href="https://guide.darylmilanes.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg><span>Guide</span></a><a href="https://overview.darylmilanes.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5c-3-3-7-1-8 2-1-3-5-5-8-2-5 5 8 14 8 14S25 10 20 5z"/></svg><span>Overview</span></a><a href="https://discover.darylmilanes.com/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/></svg><span>Discover</span></a><a href="https://darylmilanes.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>DarylMilanes.com</span></a></nav><aside id="sidebar">
+<dialog id="collectionDrawer" class="collection-drawer" aria-labelledby="collectionTitle"><div class="collection-panel" tabindex="-1"><h2 id="collectionTitle">Spiritual collection</h2><nav class="collection-links" aria-label="Spiritual collection"><a href="https://guide.darylmilanes.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg><span>Guide</span></a><a href="https://overview.darylmilanes.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5c-3-3-7-1-8 2-1-3-5-5-8-2-5 5 8 14 8 14S25 10 20 5z"/></svg><span>Overview</span></a><a href="https://discover.darylmilanes.com/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/></svg><span>Discover</span></a><a href="https://darylmilanes.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>DarylMilanes.com</span></a><button type="button" id="collectionInstall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Install app</span></button></nav><aside id="sidebar">
     <div class="search-wrap">
       <input type="text" id="tagSearch" placeholder="Search by keyword/tag..." aria-label="Search by keyword or tag">
       <button id="clearSearch" aria-label="Clear search" title="Clear">×</button>
@@ -48,5 +48,5 @@
     <nav id="categoryList"></nav>
   </aside></div></dialog>
 <script src="navigation.js"></script>
-</body>
+<dialog id="installHelp" aria-labelledby="installTitle"><h2 id="installTitle">Install app</h2><p><strong>iPhone or iPad:</strong> Open in Safari, tap Share, then Add to Home Screen.</p><p><strong>Android:</strong> Open in Chrome, tap the browser menu, then Install app or Add to Home screen.</p><p>Once offline setup finishes, you can read saved content without an internet connection.</p><form method="dialog"><button>Done</button></form></dialog><div id="pwaStatus" role="status" aria-live="polite"></div><script src="pwa.js"></script></body>
 </html>
