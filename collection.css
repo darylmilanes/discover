@@ -37,3 +37,22 @@ body.collection-open{overflow:hidden}
 @supports not (backdrop-filter:blur(1px)){.collection-drawer[open]{background:linear-gradient(90deg,rgba(250,254,255,.65),#fafeff 65%)}}
 
 main{margin:0 auto;max-width:880px}
+/* v2.2 — reading and search */
+:root{--reading-size:16px;--scripture-size:17px;--reading-leading:1.65}
+.collection-reading{font-size:var(--reading-size);line-height:var(--reading-leading);overflow-wrap:anywhere;min-width:0}
+.collection-reading h1,.collection-reading h2{font-size:20px;line-height:1.3;color:var(--collection-primary);margin:0 0 10px}
+.collection-reading h3,.collection-reading h4{font-size:15px;line-height:1.4;color:var(--collection-primary);margin:14px 0 6px}
+.collection-reading p{margin:0 0 10px}
+.collection-reading p:last-child{margin-bottom:0}
+.collection-reading ul,.collection-reading ol{padding-inline-start:22px;margin:8px 0 12px}
+.collection-reading li+li{margin-top:5px}
+.collection-reading blockquote,.collection-scripture{font-family:Georgia,"Times New Roman",serif;font-size:var(--scripture-size);line-height:1.65;background:#fafeff;border:1px solid var(--collection-border);border-radius:28px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.collection-reading img{max-width:100%;height:auto}
+.collection-reading a{overflow-wrap:anywhere}
+.collection-reading table{display:block;max-width:100%;overflow-x:auto}
+.collection-reading pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.collection-search{display:flex;align-items:center;gap:8px;margin:8px 0 12px}
+.collection-search input{width:100%;min-width:0;background:#fff;color:#474747;border:1px solid var(--collection-border);padding:10px 14px;font-size:16px;border-radius:999px}
+.collection-empty{font-size:13px;color:#596575;padding:10px 8px}
+.collection-panel [hidden]{display:none!important}
+#contentArea{padding:12px 12px 64px}#contentArea article{padding:14px;margin:0 0 12px}#contentArea article h2{margin-top:0}#contentArea article blockquote{margin-inline:0}.collection-panel .category-title{color:#004080;font-weight:600}.collection-panel .category-items li{padding:10px 12px;line-height:1.4}.modal-content{padding:16px}.modal-content h2{font-size:20px}.modal-content p{font-size:16px;line-height:1.65}.modal-actions .btn{padding:10px 20px}.collection-panel #sidebar{touch-action:pan-y}.collection-panel .search-wrap{margin-bottom:8px}

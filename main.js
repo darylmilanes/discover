@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ===== Show Content =====
   function showContent(item) {
     contentArea.innerHTML = `
-      <article>
+      <article class="collection-reading">
         <h2>${item.title}</h2>
         ${item.content}
         ${
@@ -152,11 +152,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // Live filter for tag/title search input
   if (tagSearch) {
     // move doFilter into outer scope so clearSearch can call it
+    const empty=document.createElement("p"); empty.className="collection-empty"; empty.textContent="No matching topics."; empty.hidden=true; categoryList.after(empty);
     const doFilter = () => {
       const query = tagSearch.value.toLowerCase().trim();
 
       // If the query is empty, collapse all categories and reset item visibility
       if (!query) {
+        empty.hidden=true;
+        document.querySelectorAll('.category-group').forEach(group=>group.hidden=false);
         document.querySelectorAll('.category-items li').forEach(li => li.style.display = 'block');
         document.querySelectorAll('.category-items').forEach(ul => ul.style.display = 'none');
         if (clearSearch) clearSearch.style.display = 'none';
@@ -177,9 +180,11 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll(".category-group").forEach(group => {
         const items = group.querySelectorAll("li");
         const anyVisible = Array.from(items).some(li => li.style.display !== "none");
+        group.hidden=!anyVisible;
         group.querySelector(".category-items").style.display = anyVisible ? "block" : "none";
       });
 
+      empty.hidden=Array.from(categoryList.children).some(group=>!group.hidden);
       // Toggle clear button visibility
       if (clearSearch) clearSearch.style.display = tagSearch.value ? "block" : "none";
 
