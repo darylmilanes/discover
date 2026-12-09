@@ -9,33 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const footer = document.querySelector('footer');
 
   // Helper: scroll a sidebar item so it sits above the fixed footer
-  function scrollItemAboveFooter(itemEl){
-    if (!itemEl || !sidebar) return;
-    const sidebarRect = sidebar.getBoundingClientRect();
-    const itemRect = itemEl.getBoundingClientRect();
-    const footerHeight = footer ? footer.getBoundingClientRect().height : 48;
-
-    // Visible bottom of the sidebar (accounts for its set height)
-    const sidebarVisibleBottom = sidebarRect.top + sidebar.clientHeight;
-    const sidebarVisibleTop = sidebarRect.top;
-
-    // If the item's bottom is below the visible bottom, scroll down so it becomes visible
-    const deltaDown = itemRect.bottom - sidebarVisibleBottom;
-    // If the item's top is above the visible top, scroll up so it becomes visible
-    const deltaUp = itemRect.top - sidebarVisibleTop;
-
-    const padding = 12; // extra spacing above footer or top
-    const maxScroll = Math.max(0, sidebar.scrollHeight - sidebar.clientHeight);
-
-    if (deltaDown > 0) {
-      let newScroll = Math.min(maxScroll, Math.round(sidebar.scrollTop + deltaDown + padding));
-      sidebar.scrollTo({ top: newScroll, behavior: 'smooth' });
-    } else if (deltaUp < 0) {
-      // deltaUp is negative when item is above; move up enough to show it with padding
-      let newScroll = Math.max(0, Math.round(sidebar.scrollTop + deltaUp - padding));
-      sidebar.scrollTo({ top: newScroll, behavior: 'smooth' });
-    }
-  }
+  function scrollItemAboveFooter(itemEl){if(itemEl&&itemEl.getClientRects().length)itemEl.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }
 
   // If the last category group is open, ensure its last visible child sits above footer
   function ensureLastGroupVisibleIfNeeded(){
@@ -70,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const title = document.createElement("div");
     title.classList.add("category-title");
     title.textContent = category;
-    title.tabIndex=0; title.setAttribute("role","button"); title.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();title.click()}});
+    title.tabIndex=0; title.setAttribute("role","button"); title.setAttribute("aria-expanded","false"); title.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();title.click()}});
 
     const ul = document.createElement("ul");
     ul.classList.add("category-items");
@@ -96,10 +70,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // Accordion — only one open
     title.addEventListener("click", () => {
       if (openCategory && openCategory !== ul) {
-        openCategory.style.display = "none";
+        openCategory.style.display = "none";openCategory.previousElementSibling.setAttribute("aria-expanded","false");
       }
       ul.style.display = ul.style.display === "block" ? "none" : "block";
-      openCategory = ul.style.display === "block" ? ul : null;
+      openCategory = ul.style.display === "block" ? ul : null;title.setAttribute("aria-expanded",String(!!openCategory));
 
       // If this is the last group and it was opened, ensure last child is visible above footer
       if (group === categoryList.lastElementChild && ul.style.display === 'block'){
@@ -147,6 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const defaultItem = DATA.find(i => i.id === "discover-intro");
   if (defaultItem) {
     showContent(defaultItem);
+    const initial=Array.from(categoryList.querySelectorAll("li")).find(li=>li.textContent===defaultItem.title);if(initial){activeItemEl=initial;initial.classList.add("active-item");initial.setAttribute("aria-current","true");}
   }
 
   // Live filter for tag/title search input
@@ -161,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
         empty.hidden=true;
         document.querySelectorAll('.category-group').forEach(group=>group.hidden=false);
         document.querySelectorAll('.category-items li').forEach(li => li.style.display = 'block');
-        document.querySelectorAll('.category-items').forEach(ul => ul.style.display = 'none');
+        document.querySelectorAll('.category-items').forEach(ul => {ul.style.display='none';ul.previousElementSibling.setAttribute('aria-expanded','false')});openCategory=null;
         if (clearSearch) clearSearch.style.display = 'none';
         return;
       }
@@ -181,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const items = group.querySelectorAll("li");
         const anyVisible = Array.from(items).some(li => li.style.display !== "none");
         group.hidden=!anyVisible;
-        group.querySelector(".category-items").style.display = anyVisible ? "block" : "none";
+        group.querySelector(".category-items").style.display = anyVisible ? "block" : "none";group.querySelector(".category-title").setAttribute("aria-expanded",String(anyVisible));
       });
 
       empty.hidden=Array.from(categoryList.children).some(group=>!group.hidden);
