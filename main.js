@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function showContent(item) {
     contentArea.innerHTML = `
       <article class="collection-reading">
-        <h2>${item.title}</h2>
+        ${item.id === "discover-intro" ? '<h2 class="collection-about">About <span>Discover</span></h2>' : `<h2>${item.title}</h2>`}
         ${item.content}
         ${
           item.refs?.length
