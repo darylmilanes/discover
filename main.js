@@ -50,31 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // ===== Sidebar Toggle =====
-  function toggleSidebar(show) {
-    if (show) {
-      sidebar.classList.add("open");
-      overlay.classList.add("active");
-      // prevent page from scrolling on small screens while sidebar is open
-      if (window.innerWidth < 768) document.body.classList.add('no-scroll');
-    } else {
-      sidebar.classList.remove("open");
-      overlay.classList.remove("active");
-      document.body.classList.remove('no-scroll');
-    }
-  }
-
-  // ensure we clear no-scroll if the user resizes to desktop
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768) document.body.classList.remove('no-scroll');
-  });
-
-  menuToggle.addEventListener("click", () => {
-    const isOpen = sidebar.classList.contains("open");
-    toggleSidebar(!isOpen);
-  });
-
-  overlay.addEventListener("click", () => toggleSidebar(false));
+  function toggleSidebar(show) { if (!show) window.closeCollectionDrawer?.(); }
 
   // ===== Group Data by Category =====
   const grouped = {};
@@ -94,6 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const title = document.createElement("div");
     title.classList.add("category-title");
     title.textContent = category;
+    title.tabIndex=0; title.setAttribute("role","button"); title.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();title.click()}});
 
     const ul = document.createElement("ul");
     ul.classList.add("category-items");
@@ -101,15 +78,16 @@ document.addEventListener("DOMContentLoaded", () => {
     grouped[category].forEach(item => {
       const li = document.createElement("li");
       li.textContent = item.title;
+      li.tabIndex=0; li.setAttribute("role","button"); li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();li.click()}});
       li.addEventListener("click", () => {
         showContent(item);
 
         // Close sidebar on mobile
-        if (window.innerWidth < 768) toggleSidebar(false);
+        toggleSidebar(false);
 
         // Highlight selected item
-        if (activeItemEl) activeItemEl.classList.remove("active-item");
-        li.classList.add("active-item");
+        if (activeItemEl) { activeItemEl.classList.remove("active-item"); activeItemEl.removeAttribute("aria-current"); }
+        li.classList.add("active-item"); li.setAttribute("aria-current","true");
         activeItemEl = li;
       });
       ul.appendChild(li);
